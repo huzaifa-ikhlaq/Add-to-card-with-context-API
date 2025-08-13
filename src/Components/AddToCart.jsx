@@ -1,0 +1,148 @@
+import { useContext } from "react";
+import { CartContext } from "../Context";
+
+export default function AddToCart() {
+    const { cart, deleteFromCart, addToCart } = useContext(CartContext);
+
+    if (cart.length === 0) {
+        return (
+            <div className="flex justify-center items-center h-screen bg-[#ccc]">
+                <p className="text-2xl font-semibold text-black">Your cart is empty</p>
+            </div>
+        );
+    }
+
+    const cartItems = Object.values(cart);
+    const total = cartItems.reduce(
+        (sum, { product, quantity }) => sum + product.price * quantity,
+        0
+    );
+    const totalQuantity = cartItems.reduce((sum, { quantity }) => sum + quantity, 0);
+
+    return (
+        <div className="min-h-screen bg-[#ccc] p-6 flex flex-col gap-6 pt-23">
+            {/* Cart Items */}
+            {cartItems.map(({ product, quantity }) => (
+                <div
+                    key={product.id}
+                    className="print:hidden flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition"
+                >
+                    {/* Product Image */}
+                    <img
+                        src={product.image}
+                        alt={product.title}
+                        className="w-24 h-24 object-contain rounded-md"
+                    />
+
+                    {/* Product Info */}
+                    <div className="flex justify-between w-full">
+                        <div className="flex flex-col">
+                            <h2 className="text-lg font-semibold text-black">{product.title}</h2>
+
+                            {/* Quantity Controls */}
+                            <div className="flex items-center gap-3 mt-2">
+                                <button
+                                    onClick={() => deleteFromCart(product.id)}
+                                    className="bg-gray-300 hover:bg-gray-400 px-2 rounded transition"
+                                >
+                                    -
+                                </button>
+                                <span className="text-lg">{quantity}</span>
+                                <button
+                                    onClick={() => addToCart(product)}
+                                    className="bg-gray-300 hover:bg-gray-400 px-2 rounded transition"
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Price */}
+                        <div className="flex items-center">
+                            <p className="text-lg font-semibold text-black">
+                                ${product.price} x {quantity} ={" "}
+                                <span className="text-green-600">
+                                    ${(product.price * quantity).toFixed(2)}
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            ))}
+
+            {/* Bottom Total + Print */}
+            <div className="print:hidden bg-black text-white rounded-lg shadow-lg p-4 flex justify-between items-center">
+                <div>
+                    <button
+                        onClick={() => window.print()}
+                        className="bg-white text-black font-semibold px-4 py-2 rounded-full hover:bg-gray-200 transition"
+                    >
+                        Print Bill
+                    </button>
+                </div>
+                <div className="text-right">
+                    <p className="text-lg font-medium">Total items: {totalQuantity}</p>
+                    <p className="text-lg font-bold">Total: ${total.toFixed(2)}</p>
+                </div>
+            </div>
+
+            {/* Printable Receipt */}
+            <div className="hidden print:block mx-auto w-full bg-white p-4 rounded-lg shadow-lg">
+                <div className="flex flex-col w-[380px] gap-4 mx-auto border border-gray-300 rounded-md p-4">
+
+                    {/* Brand Header */}
+                    <div className="text-center border-b border-gray-300 pb-3">
+                        <h1 className="text-3xl font-bold text-gray-900 tracking-wide">ShopStyle</h1>
+                        <p className="text-sm text-gray-600">Located in Lahore City</p>
+                    </div>
+
+                    {/* Order Info */}
+                    <div className="text-sm text-gray-700">
+                        <p><span className="font-semibold">Order:</span> Ticket - 15:29</p>
+                        <p><span className="font-semibold">Employee:</span> Ali</p>
+                    </div>
+
+                    {/* Customer Info */}
+                    <div className="bg-gray-50 border border-gray-300 rounded-md p-2">
+                        <h1 className="text-lg font-semibold">{`M.huzaifa ikhlaq`}</h1>
+                        <p className="text-gray-700">Terrace outside</p>
+                    </div>
+
+                    {/* Items List */}
+                    <div className="divide-y divide-gray-300">
+                        {cartItems.map(({ product, quantity }) => (
+                            <div key={product.id} className="flex justify-between py-2">
+                                <div>
+                                    <h2 className="font-medium text-gray-900">{product.title}</h2>
+                                    <p className="text-sm text-gray-600">{quantity} × ${product.price}</p>
+                                </div>
+                                <div className="font-medium text-gray-900">
+                                    ${(product.price * quantity).toFixed(2)}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Totals */}
+                    <div className="border-t border-gray-300 pt-3 space-y-1 text-gray-900">
+                        <div className="flex justify-between text-lg font-medium">
+                            <span>Total Items</span>
+                            <span>{totalQuantity}</span>
+                        </div>
+                        <div className="flex justify-between text-xl font-bold">
+                            <span>Total</span>
+                            <span>${total.toFixed(2)}</span>
+                        </div>
+                    </div>
+
+                    {/* Footer */}
+                    <div className="text-center text-xs text-gray-500 border-t border-gray-300 pt-2">
+                        <p>Thank you for shopping with us!</p>
+                        <p>www.ShopStyle.com</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    );
+}
