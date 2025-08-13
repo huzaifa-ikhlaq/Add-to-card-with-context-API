@@ -104,7 +104,7 @@ function ProductCard({ product }) {
 
       <button
         onClick={() => addToCart(product)}
-        className="mt-auto bg-black text-white py-2 px-4 rounded-full hover:bg-gray-800 transition duration-200"
+        className="mt-auto bg-black text-white cursor-pointer py-2 px-4 rounded-full hover:bg-[#353535] transition duration-200"
       >
         Add to Cart
       </button>
@@ -114,8 +114,8 @@ function ProductCard({ product }) {
 
 export default function Bags() {
   return (
-    <div className="bg-[#ccc] min-h-screen p-6">
-      <h1 className="text-3xl font-bold text-black text-center mb-8">Bags Collection</h1>
+    <div className="bg-[#ccc] min-h-screen p-20">
+      
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {products.map((p) => (
