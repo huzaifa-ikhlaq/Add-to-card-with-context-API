@@ -56,10 +56,17 @@ const products = [
 ];
 
 function ProductCard({ product }) {
-    const { addToCart } = useContext(CartContext);
+    const { addToCart, message } = useContext(CartContext);
 
     return (
         <div className="bg-white border border-gray-300 rounded-xl shadow-sm hover:shadow-lg transition p-4 flex flex-col">
+
+            {message && (
+                <div className="bg-black/25 text-white  rounded shadow-lg text-2xl fixed top-13 left-1/2 z-50 flex justify-center items-center h-screen w-full transform -translate-x-1/2  px-4 py-2 ">
+                    {message}
+                </div>
+            )}
+
             <img
                 src={product.image}
                 alt={product.title}
@@ -92,7 +99,7 @@ function ProductCard({ product }) {
 
             <button
                 onClick={() => addToCart(product)}
-                className="mt-auto bg-black text-white cursor-pointer py-2 px-4 rounded-full hover:bg-[#353535] transition duration-200"
+                className=" bg-black text-white cursor-pointer py-2 px-4 rounded-full hover:bg-[#353535] transition duration-200 mt-5"
             >
                 Add to Cart
             </button>

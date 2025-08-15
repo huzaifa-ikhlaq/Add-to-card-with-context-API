@@ -2,12 +2,12 @@ import { useContext } from "react";
 import { CartContext } from "../Context";
 
 export default function AddToCart() {
-    const { cart, deleteFromCart, addToCart, removeFromCart } = useContext(CartContext);
+    const { cart, deleteFromCart, addToCart, removeFromCart, message } = useContext(CartContext);
 
-    if (cart.length === 0) {
+    if (Object.keys(cart).length === 0) { // ✅ Fixed
         return (
-            <div className="flex justify-center items-center h-full">
-                <p className="text-xl font-semibold">Your cart is empty</p>
+            <div className="flex justify-center items-center h-screen">
+                <p className="text-xl text-black  font-semibold">Your cart is empty</p>
             </div>
         );
     }
@@ -24,6 +24,14 @@ export default function AddToCart() {
 
     return (
         <div className="min-h-screen bg-[#ccc] p-6 flex flex-col gap-6 pt-20">
+
+
+            {message && (
+                <div className="bg-black/70 text-white  rounded shadow-lg text-2xl fixed top-13 left-1/2 z-50 flex justify-center items-center h-screen w-full transform -translate-x-1/2  px-4 py-2 ">
+                    {message}
+                </div>
+            )}
+
             {/* Cart Items */}
             {cartItems.map(({ product, quantity }) => (
                 <div
@@ -53,7 +61,7 @@ export default function AddToCart() {
                                 </button>
 
                                 <button
-                                    onClick={() => deleteFromCart(product.id)}
+                                    onClick={() => removeFromCart(product.id)}
                                     className="bg-gray-300 hover:bg-gray-400 cursor-pointer  px-2 rounded transition"
                                 >
                                     -
@@ -86,7 +94,7 @@ export default function AddToCart() {
                 <div>
                     <button
                         onClick={() => window.print()}
-                        className="bg-white text-black font-semibold px-4 py-2 rounded-full hover:bg-gray-200 transition"
+                        className="bg-white text-black font-semibold cursor-pointer px-4 py-2 rounded-full hover:bg-gray-200 transition"
                     >
                         Print Bill
                     </button>
@@ -98,8 +106,8 @@ export default function AddToCart() {
             </div>
 
             {/* Printable Receipt */}
-            <div className="hidden print:block mx-auto w-full bg-white p-4 rounded-lg shadow-lg">
-                <div className="flex flex-col w-[380px] gap-4 mx-auto border border-gray-300 rounded-md p-4">
+            <div className="hidden print:block mx-auto w-full bg-white p-4 rounded-lg ">
+                <div className="flex flex-col w-full  gap-4 mx-auto border border-gray-300 rounded-md p-4">
 
                     {/* Brand Header */}
                     <div className="text-center border-b border-gray-300 pb-3">
@@ -154,6 +162,6 @@ export default function AddToCart() {
                 </div>
             </div>
         </div>
-       
+
     );
 }

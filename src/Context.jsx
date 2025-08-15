@@ -8,6 +8,7 @@ export default function CartProvider({ children }) {
 
 
     const [cart, setCart] = useState({})
+    const [message, setMessage] = useState(""); // ✅ store message here
 
     function addToCart(product) {
         setCart(prev => ({
@@ -17,6 +18,9 @@ export default function CartProvider({ children }) {
                 quantity: (prev[product.id]?.quantity || 0) + 1
             }
         }));
+
+        setMessage("Product added to cart!"); // ✅ update message
+        setTimeout(() => setMessage(""), 2000); // ✅ hide after 2s
     }
 
     function removeFromCart(id) {
@@ -44,7 +48,7 @@ export default function CartProvider({ children }) {
 
 
     return (
-        <CartContext.Provider value={{ cart, deleteFromCart, addToCart, removeFromCart }}>
+        <CartContext.Provider value={{ cart, deleteFromCart, addToCart, removeFromCart, message }}>
             {children}
         </CartContext.Provider>
     )
@@ -53,4 +57,3 @@ export default function CartProvider({ children }) {
 
 
 
-  
