@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { CartContext } from "../Context";
 
-// Import shoe images
+// Import shoe imag
 import shoesImg1 from "../Imgs/shoes img (1).jpg";
 import shoesImg2 from "../Imgs/shoes img (2).jpg";
 import shoesImg3 from "../Imgs/shoes img (3).jpg";
